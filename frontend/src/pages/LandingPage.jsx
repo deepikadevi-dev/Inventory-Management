@@ -133,7 +133,7 @@ export default function LandingPage() {
       <section className="hero" id="overview">
         <div className="container hero-grid">
           <div>
-            <span className="hero-badge">Tier 1 &amp; Tier 2 Automotive Tape Partner</span>
+            <span className="hero-badge">// TIER-1 &amp; TIER-2 OEM ADHESIVE PARTNER</span>
             <h1>Engineered Adhesive Tapes for Modern Automotive Manufacturing</h1>
             <p>
               Motobond Industries stocks 200+ industrial adhesive tape grades in bulk rolls—powering

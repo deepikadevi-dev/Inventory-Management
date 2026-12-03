@@ -175,7 +175,7 @@ export default function InventoryTable({ refreshKey = 0, onStockChanged }) {
                 return (
                   <Fragment key={p._id}>
                     <tr>
-                      <td style={{ fontWeight: 700, color: 'var(--navy)', whiteSpace: 'nowrap' }}>
+                      <td className="mono" style={{ fontWeight: 700, color: 'var(--navy)', whiteSpace: 'nowrap' }}>
                         {p.sku}
                       </td>
                       <td>

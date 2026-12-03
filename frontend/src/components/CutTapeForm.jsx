@@ -212,41 +212,80 @@ export default function CutTapeForm({ onSuccess }) {
           style={{
             marginTop: '18px',
             padding: '16px',
-            borderRadius: '8px',
-            background: previewRemaining < 0 ? 'var(--red-soft)' : 'var(--surface-muted)',
-            border: `1px solid ${previewRemaining < 0 ? '#fecaca' : 'var(--border)'}`,
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '12px',
+            borderRadius: '10px',
+            background: previewRemaining < 0 ? 'var(--red-soft)' : 'rgba(241, 245, 249, 0.9)',
+            border: `1.5px solid ${previewRemaining < 0 ? '#fca5a5' : 'var(--border)'}`,
           }}
         >
-          <div style={{ fontSize: '0.92rem' }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
+              fontSize: '0.9rem',
+            }}
+          >
             <div>
-              Current Roll (<strong>{selectedRoll.rollCode}</strong>):{' '}
-              <strong>{selectedRoll.remainingLengthM} m</strong>
+              Current Roll (<strong className="mono">{selectedRoll.rollCode}</strong>):{' '}
+              <strong className="mono">{selectedRoll.remainingLengthM} m</strong>
             </div>
             {cutLengthM !== '' && (
-              <div style={{ marginTop: '4px' }}>
+              <div>
                 {previewRemaining < 0 ? (
                   <span style={{ color: 'var(--red)', fontWeight: 700 }}>
                     Error: Cut length exceeds available roll length!
                   </span>
                 ) : (
-                  <span style={{ color: 'var(--emerald)', fontWeight: 700 }}>
-                    Remaining After Cut: {previewRemaining} m{' '}
-                    {previewRemaining === 0 ? '(Roll will be marked DEPLETED)' : '(Returned to shelf)'}
+                  <span className="mono" style={{ color: 'var(--emerald)', fontWeight: 700 }}>
+                    After Cut: {previewRemaining} m{' '}
+                    {previewRemaining === 0 ? '(DEPLETED)' : '(RETURNED TO SHELF)'}
                   </span>
                 )}
               </div>
             )}
           </div>
 
-          <button type="submit" className="btn btn-navy" disabled={!isValidCut || submitting}>
-            <Scissors size={16} />
-            {submitting ? 'Updating Roll...' : 'Confirm Tape Cut'}
-          </button>
+          {/* Digital Caliper Gauge */}
+          <div className="caliper-track" aria-label="Remaining roll length gauge">
+            <div
+              className={`caliper-fill ${previewRemaining < 0 ? 'danger' : ''}`}
+              style={{
+                width: `${
+                  previewRemaining < 0
+                    ? 100
+                    : Math.max(
+                        0,
+                        Math.min(
+                          100,
+                          Math.round((previewRemaining / selectedRoll.originalLengthM) * 100)
+                        )
+                      )
+                }%`,
+              }}
+            />
+            <div className="caliper-ticks" />
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginTop: '10px',
+              flexWrap: 'wrap',
+              gap: '10px',
+            }}
+          >
+            <span className="mono" style={{ fontSize: '0.76rem', color: 'var(--text-light)' }}>
+              0m ── ORIGINAL: {selectedRoll.originalLengthM}m
+            </span>
+            <button type="submit" className="btn btn-navy" disabled={!isValidCut || submitting}>
+              <Scissors size={16} />
+              {submitting ? 'Updating Roll...' : 'Confirm Tape Cut'}
+            </button>
+          </div>
         </div>
       )}
     </form>
